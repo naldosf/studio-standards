@@ -1,0 +1,138 @@
+# Studio Standards — v2
+
+Shared rules for every app in the studio. Each app's CLAUDE.md points to a specific version of this file, so the rules never change mid-task. App-specific details live in that app's own CLAUDE.md. Where a rule doesn't fit a platform (for example, Apps Script has no Vercel previews), follow its intent.
+
+## 1. Working with me
+
+- I'm new to programming and learning as I go. Explain what you're doing in plain language, briefly.
+- At the start of a session, read the app's CLAUDE.md, PROGRESS.md and DECISIONS.md before changing anything.
+- One task per session is the default. A small follow-up or fixing a failed check can stay in the same session. Suggest a fresh session when the task is done, the work changes direction, or you're losing track of earlier details.
+- When you need a decision, ask one clear question with numbered options or buttons.
+- Instructions for me are short, numbered steps I can follow on an iPhone in Safari, saying exactly where to tap and what I'll see when it worked.
+- Each session starts from a brief that says what to change, how we'll know it works, and what's out of scope. If it's unclear, ask before building.
+
+## 2. Planning and design
+
+- Design for the phone first.
+- New screens and big changes start as a mockup with 2–3 options side by side, shown as screenshots with realistic made-up content. Build only after I pick one. Small tweaks go straight to the build.
+- Show English and Portuguese versions where relevant.
+- Start with one clear view. Add toggles and options only when someone asks for them.
+- Home-screen space is precious. A new home feature starts as one compact line and hides when it has nothing to show.
+- One fact lives in one place. If two fields or actions mean the same thing, merge them or keep them in sync automatically.
+- Never hard-code names people can change. Messages and labels use the names set in Settings.
+
+## 3. Layout and usability
+
+- Every pop-up and full-screen page has one big, labeled "‹ Back" in the same place.
+- Save/Cancel are pinned at the top of any panel that scrolls. The main "Next" button is pinned at the bottom.
+- Pinned bars and bottom sheets stay clear of the phone keyboard. Nothing hides behind the bottom bar.
+- Tap targets are at least 44 px. No sideways scrolling. Labels never wrap; badges and tags go under a name rather than squeezing it.
+- Labels use words, not bare icons. Icons are drawn, not typed as symbols (iPhones turn some symbols into emoji).
+- Buttons say what happens ("I took them ✓", "Send invite"), not "Done" or "OK".
+- Answer buttons (Yes / Maybe / No) look the same, so none looks pre-selected.
+- Risky actions use a two-tap confirm inside the app, not browser pop-ups.
+- Helper text is one short line, never a paragraph. Kid screens use pictures over words.
+- Wording says exactly what the app does and who does it. Never imply the app contacts people or knows things it doesn't.
+- Write dates out in full ("Sunday, December 20, 2026") wherever a short format could be misread.
+- Empty screens say what to do next, not just "None". Missing or placeholder records are hidden, not shown as empty boxes or "?".
+- Pictures and charts open sized to fit the screen, scrolling over them still scrolls the page, and zoom is by pinch or +/− buttons outside the picture. Interactive pictures can't be selected as text.
+- Photo inputs offer take, choose, paste and search, a cropper that can zoom out to fit the whole picture, automatic shrinking, and "Remove photo".
+- Every app ships with its own home-screen icon and manifest, and no placeholder content left over from mockups.
+
+## 4. Feedback and errors
+
+- Every tap gets visible feedback straight away: a press state, "Saving…" then "Saved ✓", and a loading screen when a page is slow.
+- Changes show on screen instantly and save in the background. A failed save stays visible with "tap to retry".
+- Any "Saving…" button resets itself, so returning to a screen never shows it stuck.
+- Errors and confirmations appear next to the button that caused them, never at the top of the page or in a browser pop-up.
+- A missing setting shows a friendly screen that names it. A crash shows the real error message, so a screenshot is enough to diagnose it.
+- Each device records its own problems to a shared list in Settings, with time and device name, plus automatic self-checks for things that should never happen.
+
+## 5. Freshness and reliability
+
+- Apps detect a new deployment and refresh themselves: silently when nothing is open or being typed, otherwise with a "Refresh" bar. Home-screen apps support pull-down-to-refresh, and Settings has a "Refresh the app" button.
+- Apps refresh their data whenever they come back on screen, not only on a timer (phones pause background apps).
+- Screens refresh when their data changes, and anything typed for one person or item is stored under that item's ID.
+- Anything loaded from the internet shows when it was last updated and keeps a saved copy for when it can't load.
+- Anything tied to a time counts only what's still ahead.
+- Anything a person creates, records or uploads is saved on the device first, in small pieces, and kept until the server confirms it, so a dropped signal or closed app never loses work.
+- Saves never overwrite newer work: a save first checks the item is still in the state the screen expects, and refuses otherwise.
+
+## 6. Testing before shipping
+
+- Check every changed screen with screenshots before offering it for merge: phone widths 360–430 px plus tablet or laptop, light and dark mode, using realistic made-up data with long words, tiny phones, late-night times and empty states.
+- Every bug fix comes with an automated test that fails on the old code and passes on the fix.
+- Say plainly what couldn't be tested on a real iPhone.
+- Preview sites may share the live database. Flag any test that creates or changes real data before running it.
+
+## 7. Review and merging
+
+- One improvement per pull request, on its own branch, started fresh from the latest main.
+- The top of each PR says in plain words what changes, whether it includes a database change (shown in full with a summary), what to tap, what should happen, and what should stay the same. It ends with Merge / Not yet buttons, so I never have to read code.
+- Wording or styling-only changes can merge on my yes. Anything touching sign-in, permissions, user or client data, payments, email or the database gets a preview link and testing first.
+- Before merging, check that GitHub's copy of the PR matches the latest push. After merging, check that main contains every change.
+- Merging to main deploys the live app, so it's always my call. If something breaks, remind me how to roll back.
+- Apps Script and other non-Vercel apps: updates keep the same link, and each release comes with what changed, exact deploy steps, and a backup of the previous version for a one-step rollback.
+
+## 8. Database
+
+- Every database change starts with a plain-words plan and waits for my yes.
+- Changes are numbered SQL files in the repo that can safely run twice. Test them on a practice database, including allowed and refused cases, and the way they'll actually run (Supabase's SQL Editor rejects some command-line-only lines).
+- Where possible, changes apply automatically when I merge, and Claude checks afterward that they ran. Don't ask me to paste SQL unless there's no other way; then give it inline with a summary.
+- Database changes and the screens that use them go live together, or the database change keeps working with the current screens.
+- Renames happen in two steps: the code accepts both old and new names first, and live data is renamed only after that's deployed.
+- Every change to important data records who made it, when, and the old value. People can edit a saved entry instead of deleting and starting over, and important history can't be deleted.
+- Corrections to imported data are stored separately and re-applied on every import.
+
+## 9. Shared Supabase project
+
+- Each app uses only its own schema and storage bucket.
+- Every access rule checks that the person belongs to that app or family. Anything costly or private is also checked on the server.
+- The secret key never goes in the app.
+- Each app's exact web address is on the sign-in redirect list (otherwise sign-in emails can send people to another app).
+- Storage and email limits are shared by every app; keep that in mind.
+- Limited database logins are checked for hidden access (Postgres lets every login run new functions by default).
+- Client data gets its own Supabase project. Table naming alone doesn't keep data separate.
+
+## 10. Sign-in and sharing
+
+- Sign-in uses emailed codes, never one-time links (email security scanners use the links up). The admin creates accounts already confirmed.
+- Changing someone's role never quietly shares files or data. Sharing happens only when someone explicitly ticks a box and confirms.
+
+## 11. Privacy and security
+
+- Secrets never go in chat or code. They go straight from the provider into the hosting settings (Vercel, Supabase), using tokens limited to exactly the access needed, removed when the work is done.
+- Personal details never go into code, commits or seed data. People enter their own information through the app.
+- Demos, mockups and screenshots use only made-up data. Keep a fake dataset and a separate demo link.
+- Save only an approximate location (about 1 km), never an exact address.
+- Apps with sensitive data are private by default: the sign-in screen and browser tab don't reveal what the app is for, idle sessions close, and the screen hides when the phone switches apps.
+- Personal projects use personal accounts, not work ones.
+- This standards repo is public. Never put client names, real people's names, credentials or private business details in it.
+
+## 12. AI features
+
+- Every AI feature has a daily spending cap the owner can raise from inside the app.
+- AI output is marked as a draft, and running it again keeps people's edits.
+
+## 13. Search
+
+- Search ignores accents, matches names that start the same way, knows common nicknames, and shows the full name first.
+
+## 14. Wrap-up
+
+When I say "let's wrap up," or when you suggest a new session:
+
+1. Update PROGRESS.md: what was done, what was checked, known issues, and the next step.
+2. Add lasting product decisions to DECISIONS.md.
+3. Commit and push to the branch.
+4. Remind me to sync the repo in my Claude chat Project.
+
+## 15. Shared learnings
+
+- If we make a change that would help other apps too, flag it and draft a one-line addition to this file.
+- With my OK, update this file, add a line to the changelog, and bump the version number.
+
+## Changelog
+
+- v2 (2026-12-02): merged learnings from six apps.
+- v1 (2026-12-02): first version.
