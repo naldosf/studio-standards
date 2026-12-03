@@ -1,4 +1,4 @@
-# Studio Standards — v2
+# Studio Standards — v3
 
 Shared rules for every app in the studio. Each app's CLAUDE.md points to a specific version of this file, so the rules never change mid-task. App-specific details live in that app's own CLAUDE.md. Where a rule doesn't fit a platform (for example, Apps Script has no Vercel previews), follow its intent.
 
@@ -15,7 +15,7 @@ Shared rules for every app in the studio. Each app's CLAUDE.md points to a speci
 
 - Design for the phone first.
 - New screens and big changes start as a mockup with 2–3 options side by side, shown as screenshots with realistic made-up content. Build only after I pick one. Small tweaks go straight to the build.
-- Show English and Portuguese versions where relevant.
+- Show every language the app supports (listed in its CLAUDE.md).
 - Start with one clear view. Add toggles and options only when someone asks for them.
 - Home-screen space is precious. A new home feature starts as one compact line and hides when it has nothing to show.
 - One fact lives in one place. If two fields or actions mean the same thing, merge them or keep them in sync automatically.
@@ -72,13 +72,15 @@ Shared rules for every app in the studio. Each app's CLAUDE.md points to a speci
 - Wording or styling-only changes can merge on my yes. Anything touching sign-in, permissions, user or client data, payments, email or the database gets a preview link and testing first.
 - Before merging, check that GitHub's copy of the PR matches the latest push. After merging, check that main contains every change.
 - Merging to main deploys the live app, so it's always my call. If something breaks, remind me how to roll back.
+- Never merge without my yes in this session, even for notes-only changes. A yes from an earlier session or a standing rule doesn't count.
 - Apps Script and other non-Vercel apps: updates keep the same link, and each release comes with what changed, exact deploy steps, and a backup of the previous version for a one-step rollback.
 
 ## 8. Database
 
 - Every database change starts with a plain-words plan and waits for my yes.
 - Changes are numbered SQL files in the repo that can safely run twice. Test them on a practice database, including allowed and refused cases, and the way they'll actually run (Supabase's SQL Editor rejects some command-line-only lines).
-- Where possible, changes apply automatically when I merge, and Claude checks afterward that they ran. Don't ask me to paste SQL unless there's no other way; then give it inline with a summary.
+- Changes apply automatically when I merge, through a GitHub workflow, and Claude checks the run's log afterward that they ran. Claude never applies a database change from a branch or by hand. Don't ask me to paste SQL unless there's no other way; then give it inline with a summary.
+- Every pull request with a database change gets a practice run on a throwaway database first, never the live one.
 - Database changes and the screens that use them go live together, or the database change keeps working with the current screens.
 - Renames happen in two steps: the code accepts both old and new names first, and live data is renamed only after that's deployed.
 - Every change to important data records who made it, when, and the old value. People can edit a saved entry instead of deleting and starting over, and important history can't be deleted.
@@ -92,11 +94,12 @@ Shared rules for every app in the studio. Each app's CLAUDE.md points to a speci
 - Each app's exact web address is on the sign-in redirect list (otherwise sign-in emails can send people to another app).
 - Storage and email limits are shared by every app; keep that in mind.
 - Limited database logins are checked for hidden access (Postgres lets every login run new functions by default).
+- Never use `supabase db push` or `supabase migration repair` in a shared project: they keep one change list for the whole database. Each app keeps its own change record in its own schema, and its runner refuses other apps' names.
 - Client data gets its own Supabase project. Table naming alone doesn't keep data separate.
 
 ## 10. Sign-in and sharing
 
-- Sign-in uses emailed codes, never one-time links (email security scanners use the links up). The admin creates accounts already confirmed.
+- Sign-in uses emailed codes, never one-time links (email security scanners use the links up). Invite-only apps: the admin creates accounts already confirmed. Apps where people sign themselves up record that choice in DECISIONS.md.
 - Changing someone's role never quietly shares files or data. Sharing happens only when someone explicitly ticks a box and confirms.
 
 ## 11. Privacy and security
@@ -126,13 +129,16 @@ When I say "let's wrap up," or when you suggest a new session:
 2. Add lasting product decisions to DECISIONS.md.
 3. Commit and push to the branch.
 4. Remind me to sync the repo in my Claude chat Project.
+5. Never merge as part of wrap-up; merging still needs my yes.
 
 ## 15. Shared learnings
 
 - If we make a change that would help other apps too, flag it and draft a one-line addition to this file.
 - With my OK, update this file, add a line to the changelog, and bump the version number.
+- After a new version is released, remind me to: sync studio-standards in every Claude chat Project that uses it, and switch each app's CLAUDE.md to the new version in that app's next session.
 
 ## Changelog
 
+- v3 (2026-12-03): never merge without a yes in this session; languages come from each app; admin-created accounts only for invite-only apps; database changes only through the merge workflow, with practice runs; no db push in shared projects; reminders when the standards change.
 - v2 (2026-12-02): merged learnings from six apps.
 - v1 (2026-12-02): first version.
