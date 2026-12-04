@@ -1,4 +1,4 @@
-# Studio Standards — v3
+# Studio Standards — v4
 
 Shared rules for every app in the studio. Each app's CLAUDE.md points to a specific version of this file, so the rules never change mid-task. App-specific details live in that app's own CLAUDE.md. Where a rule doesn't fit a platform (for example, Apps Script has no Vercel previews), follow its intent.
 
@@ -10,6 +10,7 @@ Shared rules for every app in the studio. Each app's CLAUDE.md points to a speci
 - When you need a decision, ask one clear question with numbered options or buttons.
 - Instructions for me are short, numbered steps I can follow on an iPhone in Safari, saying exactly where to tap and what I'll see when it worked.
 - Each session starts from a brief that says what to change, how we'll know it works, and what's out of scope. If it's unclear, ask before building.
+- A brief written in a Claude chat ends with "Decisions made in chat": a short list of anything settled there. Claude Code adds each one to DECISIONS.md, with the date, as part of that session's work.
 
 ## 2. Planning and design
 
@@ -125,13 +126,19 @@ Shared rules for every app in the studio. Each app's CLAUDE.md points to a speci
 
 When I say "let's wrap up," or when you suggest a new session:
 
-1. Update PROGRESS.md: what was done, what was checked, known issues, and the next step.
-2. Add lasting product decisions to DECISIONS.md.
-3. Commit and push to the branch.
-4. Remind me to sync the repo in my Claude chat Project.
-5. Never merge as part of wrap-up; merging still needs my yes.
+1. Update PROGRESS.md: what was done, what was checked, known issues, and the next step. Correct or remove anything in it that's no longer true, so it never contradicts itself.
+2. Update the "Up next" list at the top of PROGRESS.md: what to do next, in priority order, one line each. Remove what's done; add what this session found.
+3. Add lasting product decisions to DECISIONS.md.
+4. Commit and push to the branch.
+5. Remind me to sync the repo in my Claude chat Project.
+6. Never merge as part of wrap-up; merging still needs my yes.
 
-## 15. Shared learnings
+## 15. The PM is the repo
+
+- Each app's knowledge lives in its repo: CLAUDE.md (what it is and its rules), PROGRESS.md (where it stands and "Up next"), DECISIONS.md (what was decided and why). Any Claude that reads them can act as the app's PM.
+- When I ask for a PM check-in, read those three files and give me: where things stand in 3 lines; the top 3 things to do next and why; anything blocked or waiting on me; and any notes that look stale or contradict each other.
+
+## 16. Shared learnings
 
 - If we make a change that would help other apps too, flag it and draft a one-line addition to this file.
 - With my OK, update this file, add a line to the changelog, and bump the version number.
@@ -139,6 +146,7 @@ When I say "let's wrap up," or when you suggest a new session:
 
 ## Changelog
 
+- v4 (2026-12-04): chat briefs end with "Decisions made in chat", added to DECISIONS.md; PROGRESS.md keeps an "Up next" list and never contradicts itself; PM check-ins.
 - v3 (2026-12-03): never merge without a yes in this session; languages come from each app; admin-created accounts only for invite-only apps; database changes only through the merge workflow, with practice runs; no db push in shared projects; reminders when the standards change.
 - v2 (2026-12-02): merged learnings from six apps.
 - v1 (2026-12-02): first version.
