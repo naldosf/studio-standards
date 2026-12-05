@@ -156,14 +156,13 @@ Some apps are meant for people outside the family. Their CLAUDE.md says so. For 
 - AI output is marked only where it hasn't been checked (for example "New"), not as a draft everywhere.
 - Large text, VoiceOver and reduced motion all work.
 
-Still to decide (my call, before relying on these):
-- Offer "Sign in with Apple" and "Sign in with Google" next to emailed codes? (Apple requires its own option if Google's is offered.)
-- Is privacy-respecting usage measurement allowed (where people drop off, with no personal details)?
-- Do notifications get asked for only at a moment they clearly help, never on first launch?
+- Once the app has accounts, sign-in offers "Sign in with Apple" and "Sign in with Google" next to emailed codes (Apple requires its own option whenever Google's is offered).
+- Usage is measured anonymously, to see where people drop off, with no names or personal details. The privacy note says so.
+- Notifications are asked for only at a moment they clearly help (for example, the day before a planned event), never on first launch.
 
 ## Changelog
 
-- v5 (draft, 2026-12-04): reasons added to the Back rule, with "Close" for pop-ups; 48 px tap targets on kids' screens; questions start blank, settings keep defaults; new section 17 for apps meant for the public, with open questions.
+- v5 (draft, 2026-12-04): reasons added to the Back rule, with "Close" for pop-ups; 48 px tap targets on kids' screens; questions start blank, settings keep defaults; new section 17 for apps meant for the public: consumer-app screens, try before setup, friendly crashes, Apple and Google sign-in, anonymous usage measurement, notifications asked for only when they help.
 - v4 (2026-12-04): chat briefs end with "Decisions made in chat", added to DECISIONS.md; PROGRESS.md keeps an "Up next" list and never contradicts itself; PM check-ins.
 - v3 (2026-12-03): never merge without a yes in this session; languages come from each app; admin-created accounts only for invite-only apps; database changes only through the merge workflow, with practice runs; no db push in shared projects; reminders when the standards change.
 - v2 (2026-12-02): merged learnings from six apps.
