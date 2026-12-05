@@ -1,4 +1,4 @@
-# Studio Standards — v4
+# Studio Standards — v5
 
 Shared rules for every app in the studio. Each app's CLAUDE.md points to a specific version of this file, so the rules never change mid-task. App-specific details live in that app's own CLAUDE.md. Where a rule doesn't fit a platform (for example, Apps Script has no Vercel previews), follow its intent.
 
@@ -24,13 +24,13 @@ Shared rules for every app in the studio. Each app's CLAUDE.md points to a speci
 
 ## 3. Layout and usability
 
-- Every pop-up and full-screen page has one big, labeled "‹ Back" in the same place.
+- Every full-screen page has one big, labeled "‹ Back" in the same top-left spot, and every pop-up a big, labeled "Close" in that spot (swiping down closes it too). Why: older users never get lost, and everyone else still finds it familiar.
 - Save/Cancel are pinned at the top of any panel that scrolls. The main "Next" button is pinned at the bottom.
 - Pinned bars and bottom sheets stay clear of the phone keyboard. Nothing hides behind the bottom bar.
-- Tap targets are at least 44 px. No sideways scrolling. Labels never wrap; badges and tags go under a name rather than squeezing it.
+- Tap targets are at least 44 px, and 48 px on screens kids use. No sideways scrolling. Labels never wrap; badges and tags go under a name rather than squeezing it.
 - Labels use words, not bare icons. Icons are drawn, not typed as symbols (iPhones turn some symbols into emoji).
 - Buttons say what happens ("I took them ✓", "Send invite"), not "Done" or "OK".
-- Answer buttons (Yes / Maybe / No) look the same, so none looks pre-selected.
+- Questions and ratings (Yes / Maybe / No, faces, scores) start blank and look the same, so none looks pre-selected. Settings start with sensible defaults instead.
 - Risky actions use a two-tap confirm inside the app, not browser pop-ups.
 - Helper text is one short line, never a paragraph. Kid screens use pictures over words.
 - Wording says exactly what the app does and who does it. Never imply the app contacts people or knows things it doesn't.
@@ -144,8 +144,26 @@ When I say "let's wrap up," or when you suggest a new session:
 - With my OK, update this file, add a line to the changelog, and bump the version number.
 - After a new version is released, remind me to: sync studio-standards in every Claude chat Project that uses it, and switch each app's CLAUDE.md to the new version in that app's next session.
 
+## 17. Apps for the public
+
+Some apps are meant for people outside the family. Their CLAUDE.md says so. For those apps:
+
+- Screens follow current consumer-app practice (Apple's and Google's design guidelines); how the app is built still follows this file. Where the two disagree, the app's CLAUDE.md records the exception and why.
+- People can try the app before they're asked to set up profiles or accounts.
+- Crashes show a friendly message with a "Details" button to copy the real error. Problems go to a crash-reporting service and a "Report a problem" button, not a list in Settings.
+- The privacy-by-default rule in section 11 (a sign-in screen that hides the app's purpose) applies only when the data is sensitive.
+- The app never refreshes itself in the middle of an active task, such as a visit in progress or a recording.
+- AI output is marked only where it hasn't been checked (for example "New"), not as a draft everywhere.
+- Large text, VoiceOver and reduced motion all work.
+
+Still to decide (my call, before relying on these):
+- Offer "Sign in with Apple" and "Sign in with Google" next to emailed codes? (Apple requires its own option if Google's is offered.)
+- Is privacy-respecting usage measurement allowed (where people drop off, with no personal details)?
+- Do notifications get asked for only at a moment they clearly help, never on first launch?
+
 ## Changelog
 
+- v5 (draft, 2026-12-04): reasons added to the Back rule, with "Close" for pop-ups; 48 px tap targets on kids' screens; questions start blank, settings keep defaults; new section 17 for apps meant for the public, with open questions.
 - v4 (2026-12-04): chat briefs end with "Decisions made in chat", added to DECISIONS.md; PROGRESS.md keeps an "Up next" list and never contradicts itself; PM check-ins.
 - v3 (2026-12-03): never merge without a yes in this session; languages come from each app; admin-created accounts only for invite-only apps; database changes only through the merge workflow, with practice runs; no db push in shared projects; reminders when the standards change.
 - v2 (2026-12-02): merged learnings from six apps.
