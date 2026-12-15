@@ -97,7 +97,7 @@ Shared rules for every app in the studio. Each app's CLAUDE.md points to a speci
 - Limited database logins are checked for hidden access (Postgres lets every login run new functions by default).
 - Never use `supabase db push` or `supabase migration repair` in a shared project: they keep one change list for the whole database. Each app keeps its own change record in its own schema, and its runner refuses other apps' names.
 - Client data gets its own Supabase project. Table naming alone doesn't keep data separate.
-- Free-plan Supabase projects pause after about 7 days with no activity. Each one has a keep-alive: a scheduled GitHub Action that runs a small database read every 3 days. One ping covers every app in a shared project; each client project needs its own. It uses only the public key, stored as GitHub secrets. If GitHub turns off the schedule after 60 days without commits, turn it back on.
+- Free-plan Supabase projects pause after about 7 days with no activity. Each one has a keep-alive: a scheduled job that runs one tiny database read at least every 3 days. Use a Vercel cron route on the app (like Family Roots: protected by `CRON_SECRET`, returns no data). A scheduled GitHub Action also works, but GitHub turns it off after 60 days without commits. One keep-alive covers every app in a shared project; each separate project needs its own. Apps that don't use Supabase need none.
 
 ## 10. Sign-in and sharing
 
