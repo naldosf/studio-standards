@@ -1,4 +1,4 @@
-# Studio Standards — v4
+# Studio Standards — v5
 
 Shared rules for every app in the studio. Each app's CLAUDE.md points to a specific version of this file, so the rules never change mid-task. App-specific details live in that app's own CLAUDE.md. Where a rule doesn't fit a platform (for example, Apps Script has no Vercel previews), follow its intent.
 
@@ -97,6 +97,7 @@ Shared rules for every app in the studio. Each app's CLAUDE.md points to a speci
 - Limited database logins are checked for hidden access (Postgres lets every login run new functions by default).
 - Never use `supabase db push` or `supabase migration repair` in a shared project: they keep one change list for the whole database. Each app keeps its own change record in its own schema, and its runner refuses other apps' names.
 - Client data gets its own Supabase project. Table naming alone doesn't keep data separate.
+- Free-plan Supabase projects pause after about 7 days with no activity. Each one has a keep-alive: a scheduled GitHub Action that runs a small database read every 3 days. One ping covers every app in a shared project; each client project needs its own. It uses only the public key, stored as GitHub secrets. If GitHub turns off the schedule after 60 days without commits, turn it back on.
 
 ## 10. Sign-in and sharing
 
@@ -146,6 +147,7 @@ When I say "let's wrap up," or when you suggest a new session:
 
 ## Changelog
 
+- v5 (2026-12-15): keep-alive ping for free-plan Supabase projects, so they don't get paused.
 - v4 (2026-12-04): chat briefs end with "Decisions made in chat", added to DECISIONS.md; PROGRESS.md keeps an "Up next" list and never contradicts itself; PM check-ins.
 - v3 (2026-12-03): never merge without a yes in this session; languages come from each app; admin-created accounts only for invite-only apps; database changes only through the merge workflow, with practice runs; no db push in shared projects; reminders when the standards change.
 - v2 (2026-12-02): merged learnings from six apps.
