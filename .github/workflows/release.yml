@@ -1,0 +1,48 @@
+# When a change reaches main, tag the version named at the top of STANDARDS.md
+# ("# Studio Standards — v5") and publish a release for it, if that tag doesn't exist yet.
+# It never moves or deletes a tag, so a version apps already use never changes.
+name: Release the standards
+
+on:
+  push:
+    branches: [main]
+    paths: [STANDARDS.md, .github/workflows/release.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the version
+        id: v
+        run: |
+          version=$(head -n 1 STANDARDS.md | grep -oE 'v[0-9]+$' || true)
+          if [ -z "$version" ]; then
+            echo "::error::The first line of STANDARDS.md should end with the version, like '# Studio Standards — v5'."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Tag and release it, if new
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/$VERSION" > /dev/null; then
+            echo "$VERSION is already tagged. Nothing to do."
+            exit 0
+          fi
+          notes=$(grep -m 1 -E "^- $VERSION \(" STANDARDS.md | sed -E 's/^- //' || true)
+          if [ -z "$notes" ]; then
+            echo "::error::No changelog line for $VERSION in STANDARDS.md (like '- $VERSION (2026-12-15): what changed')."
+            exit 1
+          fi
+          gh release create "$VERSION" --target "$GITHUB_SHA" --title "$VERSION" --notes "$notes"
+          echo "Released $VERSION."
