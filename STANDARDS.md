@@ -1,4 +1,4 @@
-# Studio Standards — v5
+# Studio Standards — v6
 
 Shared rules for every app in the studio. Each app's CLAUDE.md points to a specific version of this file, so the rules never change mid-task. App-specific details live in that app's own CLAUDE.md. Where a rule doesn't fit a platform (for example, Apps Script has no Vercel previews), follow its intent.
 
@@ -61,6 +61,7 @@ Shared rules for every app in the studio. Each app's CLAUDE.md points to a speci
 
 ## 6. Testing before shipping
 
+- Each app's CLAUDE.md lists 2–3 personas: who uses the app and what each needs to see or do. Every screenshot check ends with a short pass/fail for each persona, in plain words.
 - Check every changed screen with screenshots before offering it for merge: phone widths 360–430 px plus tablet or laptop, light and dark mode, using realistic made-up data with long words, tiny phones, late-night times and empty states.
 - Every bug fix comes with an automated test that fails on the old code and passes on the fix.
 - Say plainly what couldn't be tested on a real iPhone.
@@ -147,6 +148,7 @@ When I say "let's wrap up," or when you suggest a new session:
 
 ## Changelog
 
+- v6 (2026-12-17): personas: each app lists 2–3 in its CLAUDE.md, and every screenshot check ends with a pass/fail for each.
 - v5 (2026-12-15): keep-alive ping for free-plan Supabase projects, so they don't get paused.
 - v4 (2026-12-04): chat briefs end with "Decisions made in chat", added to DECISIONS.md; PROGRESS.md keeps an "Up next" list and never contradicts itself; PM check-ins.
 - v3 (2026-12-03): never merge without a yes in this session; languages come from each app; admin-created accounts only for invite-only apps; database changes only through the merge workflow, with practice runs; no db push in shared projects; reminders when the standards change.
