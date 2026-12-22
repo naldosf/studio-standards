@@ -1,4 +1,4 @@
-# Studio Standards — v6
+# Studio Standards — v7
 
 Shared rules for every app in the studio. Each app's CLAUDE.md points to a specific version of this file, so the rules never change mid-task. App-specific details live in that app's own CLAUDE.md. Where a rule doesn't fit a platform (for example, Apps Script has no Vercel previews), follow its intent.
 
@@ -24,13 +24,13 @@ Shared rules for every app in the studio. Each app's CLAUDE.md points to a speci
 
 ## 3. Layout and usability
 
-- Every pop-up and full-screen page has one big, labeled "‹ Back" in the same place.
+- Every full-screen page has one big, labeled "‹ Back" at the top left. Every pop-up has a big, labeled "Close" in that same spot, and swiping down closes it too. An app made for older users can keep "‹ Back" everywhere, so there is only one word to learn; its CLAUDE.md says so.
 - Save/Cancel are pinned at the top of any panel that scrolls. The main "Next" button is pinned at the bottom.
 - Pinned bars and bottom sheets stay clear of the phone keyboard. Nothing hides behind the bottom bar.
-- Tap targets are at least 44 px. No sideways scrolling. Labels never wrap; badges and tags go under a name rather than squeezing it.
+- Tap targets are at least 44 px, and 48 px on screens kids use. No sideways scrolling. Labels never wrap; badges and tags go under a name rather than squeezing it.
 - Labels use words, not bare icons. Icons are drawn, not typed as symbols (iPhones turn some symbols into emoji).
 - Buttons say what happens ("I took them ✓", "Send invite"), not "Done" or "OK".
-- Answer buttons (Yes / Maybe / No) look the same, so none looks pre-selected.
+- Questions and ratings (Yes / Maybe / No, faces, scores) start blank and their buttons look the same, so none looks pre-selected. Settings start with sensible defaults instead.
 - Risky actions use a two-tap confirm inside the app, not browser pop-ups.
 - Helper text is one short line, never a paragraph. Kid screens use pictures over words.
 - Wording says exactly what the app does and who does it. Never imply the app contacts people or knows things it doesn't.
@@ -146,8 +146,23 @@ When I say "let's wrap up," or when you suggest a new session:
 - With my OK, update this file, add a line to the changelog, and bump the version number.
 - After a new version is released, remind me to: sync studio-standards in every Claude chat Project that uses it, and switch each app's CLAUDE.md to the new version in that app's next session.
 
+## 17. Apps for the public
+
+For apps meant for the general public, not just family or a client's team. The app's CLAUDE.md says so. Where this section differs from an earlier one, this section wins for those apps.
+
+- Screens follow Apple's and Google's current design guidelines. How the app is built still follows this file. If the two disagree, the app's CLAUDE.md records the exception and why.
+- People can try the app before they're asked to set up a profile or account.
+- A crash shows a friendly message with a "Details" button to copy the real error (instead of section 4's error on screen). Problems go to a crash-reporting service and a "Report a problem" button, not a list in Settings.
+- AI output is marked only where nobody has checked it, for example "New" (instead of section 12's draft label everywhere).
+- The app never refreshes itself in the middle of an active task, such as a recording.
+- Large text, VoiceOver and reduced motion all work.
+- Once the app has accounts, it can offer Google sign-in next to emailed codes. In the App Store, an app with Google sign-in also has to offer an option that shares only a name and email, lets people hide their email, and doesn't track them for ads. Sign in with Apple does that. Check Apple's current rule (App Review Guideline 4.8) before building.
+- Usage is measured anonymously, to see where people drop off, with no names or personal details. The privacy note says so.
+- Permission for notifications is asked for only when they clearly help (for example, the day before a planned event), never on first launch.
+
 ## Changelog
 
+- v7 (2026-12-21): "Close" on pop-ups and "‹ Back" on full pages, with an exception for apps made for older users; 48 px tap targets on kids' screens; questions start blank, settings start with defaults; new section 17 for apps meant for the public.
 - v6 (2026-12-17): personas: each app lists 2–3 in its CLAUDE.md, and every screenshot check ends with a pass/fail for each.
 - v5 (2026-12-15): keep-alive ping for free-plan Supabase projects, so they don't get paused.
 - v4 (2026-12-04): chat briefs end with "Decisions made in chat", added to DECISIONS.md; PROGRESS.md keeps an "Up next" list and never contradicts itself; PM check-ins.
