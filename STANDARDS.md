@@ -1,4 +1,4 @@
-# Studio Standards — v7
+# Studio Standards — v8
 
 Shared rules for every app in the studio. Each app's CLAUDE.md points to a specific version of this file, so the rules never change mid-task. App-specific details live in that app's own CLAUDE.md. Where a rule doesn't fit a platform (for example, Apps Script has no Vercel previews), follow its intent.
 
@@ -98,7 +98,7 @@ Shared rules for every app in the studio. Each app's CLAUDE.md points to a speci
 - Limited database logins are checked for hidden access (Postgres lets every login run new functions by default).
 - Never use `supabase db push` or `supabase migration repair` in a shared project: they keep one change list for the whole database. Each app keeps its own change record in its own schema, and its runner refuses other apps' names.
 - Client data gets its own Supabase project. Table naming alone doesn't keep data separate.
-- Free-plan Supabase projects pause after about 7 days with no activity. Each one has a keep-alive: a scheduled job that runs one tiny database read at least every 3 days. Use a Vercel cron route on the app (like Family Roots: protected by `CRON_SECRET`, returns no data). A scheduled GitHub Action also works, but GitHub turns it off after 60 days without commits. One keep-alive covers every app in a shared project; each separate project needs its own. Apps that don't use Supabase need none.
+- Free-plan Supabase projects can pause after a week with too little database activity. Supabase says a few requests to the database each day is typically enough, but gives no exact number; only a paid plan is guaranteed. Each project has a keep-alive: four runs a day, each reading one row from several real tables (a call that touches no table may not count). Use Vercel cron on the app (like Family Roots: protected by `CRON_SECRET`, returns no data). Vercel's free plan runs each cron entry once a day, so list four entries about 6 hours apart. Never use a scheduled GitHub Action for this: it uses up GitHub minutes. After setting it up, check in Vercel's log that a run gives 200. One keep-alive covers every app in a shared project; each separate project needs its own. Apps that don't use Supabase need none.
 
 ## 10. Sign-in and sharing
 
@@ -162,6 +162,7 @@ For apps meant for the general public, not just family or a client's team. The a
 
 ## Changelog
 
+- v8 (2026-12-30): stronger keep-alive for free-plan Supabase projects: four runs a day on Vercel with real table reads (one tiny read every 3 days was too little), and no scheduled GitHub Actions for it.
 - v7 (2026-12-21): "Close" on pop-ups and "‹ Back" on full pages, with an exception for apps made for older users; 48 px tap targets on kids' screens; questions start blank, settings start with defaults; new section 17 for apps meant for the public.
 - v6 (2026-12-17): personas: each app lists 2–3 in its CLAUDE.md, and every screenshot check ends with a pass/fail for each.
 - v5 (2026-12-15): keep-alive ping for free-plan Supabase projects, so they don't get paused.
